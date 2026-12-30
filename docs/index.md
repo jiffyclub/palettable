@@ -85,8 +85,10 @@ All the palette instances have a common interface including these attributes:
 :   The number of defined colors in the palette.
 
 `colors`
-:   The defined colors in the palette as a list of RGB tuples
-    in the range 0-255.
+:   The defined colors in the palette as a list of RGB triples with
+    values in the range 0-255. For example, `Dark2_7.colors[0]` is
+    `[27, 158, 119]`. Use `tuple(Dark2_7.colors[0])` if you need a
+    hashable key.
 
 `hex_colors`
 :   Colors as a list of hex strings (e.g. '#A912F4').
