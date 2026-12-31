@@ -2,6 +2,7 @@
 
 from __future__ import absolute_import
 
+import os
 import sys
 
 try:
@@ -198,7 +199,8 @@ class Palette(object):
         """
         with open(filename, 'wb') as f:
             self._write_image(
-                f, 'discrete', format=filename.split('.')[-1], size=size)
+                f, 'discrete', size=size,
+                format=format or os.path.splitext(filename)[1].lstrip('.'))
 
     def show_continuous_image(self, size=(6, 1)):
         """
@@ -239,4 +241,5 @@ class Palette(object):
         """
         with open(filename, 'wb') as f:
             self._write_image(
-                f, 'continuous', format=filename.split('.')[-1], size=size)
+                f, 'continuous', size=size,
+                format=format or os.path.splitext(filename)[1].lstrip('.'))
