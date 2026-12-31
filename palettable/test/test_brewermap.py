@@ -94,3 +94,23 @@ class TestBrewerMap(object):
     def test_save_continuous_image(self, img_filename):
         self.bmap.save_continuous_image(img_filename)
         assert os.path.isfile(img_filename)
+
+    @pytest.mark.skipif('not HAVE_MPL')
+    @pytest.mark.parametrize(
+        'method', ['save_discrete_image', 'save_continuous_image'])
+    def test_save_image_explicit_format_overrides_extension(
+            self, tmp_path, method):
+        filename = str(tmp_path / 'palette.png')
+        getattr(self.bmap, method)(filename, format='svg')
+        with open(filename, 'rb') as f:
+            assert b'<svg' in f.read()
+
+    @pytest.mark.skipif('not HAVE_MPL')
+    @pytest.mark.parametrize(
+        'method', ['save_discrete_image', 'save_continuous_image'])
+    def test_save_image_explicit_format_without_extension(
+            self, tmp_path, method):
+        filename = str(tmp_path / 'palette')
+        getattr(self.bmap, method)(filename, format='png')
+        with open(filename, 'rb') as f:
+            assert f.read().startswith(b'\x89PNG\r\n\x1a\n')
